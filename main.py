@@ -66,7 +66,7 @@ graph_builder.add_conditional_edges("chatbot", tools_condition)
 graph_builder.add_edge("tools", "chatbot")
 graph_builder.add_edge("chatbot", END)
 
-conn = sqlite3.connect("memory.db", check_same_thread=False)
-memory = SqliteSaver(conn)
+# conn = sqlite3.connect("memory.db", check_same_thread=False)
+# memory = SqliteSaver(conn)
 
-graph = graph_builder.compile(checkpointer=memory, name="mr_poet")
+graph = graph_builder.compile(name="mr_poet")
